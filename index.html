@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TSASSE SYLVARAUX | Développeur Full-Stack Java / Angular &amp; Ingénieur Cloud / DevOps Junior</title>
+  <meta name="description" content="Portfolio officiel de TSASSE SYLVARAUX — Développeur Full-Stack Java / Spring Boot &amp; Angular, Ingénieur Cloud &amp; DevOps Junior certifié Google Cloud Associate Cloud Engineer. Projets, architecture, expérience IT et prestations numériques." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #111827;
+      
+      --bg-card-hover: #1e293b;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --primary: #38bdf8;
+      --primary-strong: #0284c7;
+      --accent: #34d399;
+      --amber: #fbbf24;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --shadow-lg: 0 20px 40px -15px rgba(2, 6, 23, 0.75);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--text-main);
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .lang-btn {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--primary);
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      background: var(--primary);
+      color: #0b1120;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero Section */
+    .hero-wrapper {
+      padding-top: 1.5rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-banner {
+      width: 100%;
+      height: 245px;
+      background-color: #0f172a;
+      background-image: url('assets/moiBanniere.png');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(11, 17, 32, 0.08), rgba(17, 24, 39, 0.86));
+    }
+
+    .hero-body {
+      padding: 0 2rem 2.25rem;
+      position: relative;
+    }
+
+    .avatar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-top: -70px;
+      margin-bottom: 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .avatar-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .avatar-img {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--bg-card);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      background: #1e293b;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--accent);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 0.2rem;
+    }
+
+    .hero-bio {
+      color: var(--text-soft);
+      max-width: 880px;
+      margin-top: 0.95rem;
+      font-size: 0.97rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      margin-top: 1.25rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .btn-secondary {
+      background: rgba(148, 163, 184, 0.1);
+      border-color: var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(148, 163, 184, 0.2);
+      border-color: var(--primary);
+    }
+
+    /* Key Highlights Strip */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .highlight-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .highlight-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .highlight-label {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-top: 0.2rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 1.85rem;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-top: 0.35rem;
+      max-width: 760px;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--bg-card-hover);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .project-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 0.24rem 0.62rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .project-year {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .project-title {
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.65rem;
+      line-height: 1.35;
+    }
+
+    .arch-flow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      margin-bottom: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .project-list {
+      list-style: none;
+      margin-bottom: 1.2rem;
+      color: var(--text-soft);
+      font-size: 0.89rem;
+    }
+
+    .project-list li {
+      position: relative;
+      padding-left: 1.1rem;
+      margin-bottom: 0.48rem;
+    }
+
+    .project-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .tech-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      padding: 0.2rem 0.52rem;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+    }
+
+    .project-link {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+
+    .skill-box h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+    }
+
+    .skill-pill {
+      font-size: 0.82rem;
+      padding: 0.3rem 0.68rem;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: var(--text-main);
+    }
+
+    /* Timeline / Experience */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .timeline-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+    }
+
+    .timeline-item.secondary-track {
+      border-left-color: var(--accent);
+    }
+
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .timeline-role {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .timeline-org {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .timeline-item.secondary-track .timeline-org {
+      color: var(--accent);
+    }
+
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.75);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    /* Credentials Gallery */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cert-thumb {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      object-position: top center;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .cert-thumb:hover {
+      opacity: 0.9;
+    }
+
+    .cert-body {
+      padding: 1.3rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cert-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+
+    .cert-issuer {
+      font-size: 0.86rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .cert-meta {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 0.9rem;
+    }
+
+    .cert-view-btn {
+      align-self: flex-start;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .cert-view-btn:hover {
+      background: var(--primary);
+      color: #0b1120;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      background: linear-gradient(135deg, #111827 0%, #0f172a 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 18px;
+      padding: 2.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .contact-info h2 {
+      font-size: 1.48rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-info p {
+      color: var(--text-soft);
+      max-width: 560px;
+      font-size: 0.94rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      max-width: 900px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .modal-body img {
+      width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      display: block;
+      background: #000;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-banner {
+        height: 170px;
+      }
+      .hero-body {
+        padding: 0 1.25rem 1.75rem;
+      }
+      .avatar-img {
+        width: 112px;
+        height: 112px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">TSASSE<span>.DEV</span></a>
+      <nav class="nav-links">
+        <a href="#projets" data-fr="Projets" data-en="Projects">Projets</a>
+        <a href="#competences" data-fr="Compétences" data-en="Skills">Compétences</a>
+        <a href="#experience" data-fr="Parcours" data-en="Experience">Parcours</a>
+        <a href="#certifications" data-fr="Diplômes &amp; Certifs" data-en="Credentials">Diplômes &amp; Certifs</a>
+        <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn" title="Changer de langue / Switch language">FR / EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <div class="hero-wrapper">
+      <div class="hero-card">
+        <div class="hero-banner"></div>
+        <div class="hero-body">
+          <div class="avatar-row">
+            <div class="avatar-box">
+              <img src="assets/moi4x4.jpg" alt="TSASSE SYLVARAUX" class="avatar-img" />
+              <div>
+                <div class="status-pill">
+                  <span class="status-dot"></span>
+                  <span data-fr="Disponible — Opportunités IT &amp; Mobilité Internationale" data-en="Open to Work — IT Roles &amp; International Mobility">Disponible — Opportunités IT &amp; Mobilité Internationale</span>
+                </div>
+                <h1 class="hero-title">TSASSE SYLVARAUX</h1>
+                <p class="hero-subtitle" data-fr="Développeur Full-Stack Java / Spring Boot &amp; Angular  | DevOps Junior" data-en="Full-Stack Developer Java / Spring Boot &amp; Angular  |  Junior Cloud &amp; DevOps Engineer">
+                  Développeur Full-Stack Java / Spring Boot &amp; Angular  |  Junior Cloud &amp; DevOps 
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p class="hero-bio" data-fr="Titulaire d'un DTS en Informatique, option Génie Logiciel et certifié Google Cloud Associate Cloud Engineer, je conçois et déploie des applications web et API RESTful avec Java / Spring Boot et Angular. Doté d'une solide maîtrise des bases de données relationnelles (SQL , HQL, Spring Data JPA) et d'une pratique concrète des environnements Cloud (GCP, AWS) et de l'automatisation CI/CD (Docker, Jenkins, Terraform, Ansible, SonarQube), j'allie rigueur technique, support applicatif et culture digitale orientée résultats." data-en="Holding a Higher Technician Diploma (DTS) in Software Engineering and certified as a Google Cloud Associate Cloud Engineer, I design and deploy web applications and RESTful APIs using Java / Spring Boot and Angular. Equipped with strong relational database skills (native SQL, HQL, Spring Data JPA) and hands-on experience in Cloud environments (GCP, AWS) and CI/CD automation (Docker, Jenkins, Terraform, Ansible, SonarQube), I combine software engineering rigor, IT support, and results-driven digital execution.">
+            Titulaire d'un DTS en Informatique, option Génie Logiciel et certifié <strong>Google Cloud Associate Cloud Engineer</strong>, je conçois et déploie des applications web et API RESTful avec <strong>Java / Spring Boot</strong> et <strong>Angular</strong>. Doté d'une solide maîtrise des bases de données relationnelles (SQL , HQL, Spring Data JPA) et d'une pratique concrète des environnements Cloud (GCP, AWS) et de l'automatisation CI/CD (Docker, Jenkins, Terraform, Ansible, SonarQube), j'allie rigueur technique, support applicatif et culture digitale orientée résultats.
+          </p>
+
+          <div class="hero-meta">
+            <span data-fr="📍 Cameroun (Mobile à l'international )" data-en="📍 Cameroon (Open to International Relocation )">📍 Cameroun (Mobile à l'international )</span>
+            <span>🎓 DTS Génie Logiciel — IAI Cameroun</span>
+            <span>☁️ Google Cloud Certified (ID: dc0d090c299641efb8c1758a44813d4c)</span>
+            <span data-fr="🗣️ Français (TCF C1) • Anglais (Technique)" data-en="🗣️ French (TCF C1) • English (Technical)">🗣️ Français (TCF C1) • Anglais (Technique)</span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="https://github.com/tsasse-sylvaraux" target="_blank" rel="noopener" class="btn btn-primary">
+              GitHub (@tsasse-sylvaraux)
+            </a>
+            <a href="assets/CV_TSASSE_SYLVARAUX.pdf" download="CV_TSASSE_SYLVARAUX.pdf" class="btn btn-accent" data-fr="Télécharger le CV (PDF)" data-en="Download Resume (PDF)">
+              Télécharger le CV (PDF)
+            </a>
+            <a href="https://www.linkedin.com/in/sylvaraux-tsasse-715184283" target="_blank" rel="noopener" class="btn btn-secondary">
+              LinkedIn
+            </a>
+            <a href="#contact" class="btn btn-secondary" data-fr="Me contacter" data-en="Contact Me">
+              Me contacter
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highlights Strip -->
+      <div class="highlights-grid">
+        <div class="highlight-item">
+          <div class="highlight-num">Full-Stack</div>
+          <div class="highlight-label" data-fr="Java, Spring Boot, Angular, API REST &amp; SQL / HQL" data-en="Java, Spring Boot, Angular, REST APIs &amp; SQL / HQL">Java, Spring Boot, Angular, API REST &amp; SQL / HQL</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-num">Google Cloud</div>
+          <div class="highlight-label" data-fr="Certifié Associate Cloud Engineer (2025 – 2028) &amp; 80+ Labs" data-en="Certified Associate Cloud Engineer (2025 – 2028) &amp; 80+ Labs">Certifié Associate Cloud Engineer (2025 – 2028) &amp; 80+ Labs</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-num">CI/CD &amp; IaC</div>
+          <div class="highlight-label" data-fr="Docker, Jenkins, SonarQube, Terraform &amp; Ansible" data-en="Docker, Jenkins, SonarQube, Terraform &amp; Ansible">Docker, Jenkins, SonarQube, Terraform &amp; Ansible</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-num">Polyvalence IT</div>
+          <div class="highlight-label" data-fr="Support Systèmes, Design Graphique &amp; Marketing Digital" data-en="IT Support, Graphic Design &amp; Digital Marketing">Support Systèmes, Design Graphique &amp; Marketing Digital</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects Section -->
+    <section id="projets">
+      <div class="section-header">
+        <span class="section-tag" data-fr="// Réalisations &amp; Architecture" data-en="// Projects &amp; Architecture">// Réalisations &amp; Architecture</span>
+        <h2 class="section-title" data-fr="Projets Logiciels, Cloud &amp; DevOps" data-en="Software, Cloud &amp; DevOps Projects">Projets Logiciels, Cloud &amp; DevOps</h2>
+        <p class="section-desc" data-fr="Applications développées de bout en bout, pipelines d'intégration continue et architectures Cloud." data-en="End-to-end developed applications, continuous integration pipelines, and Cloud architectures.">
+          Applications développées de bout en bout, pipelines d'intégration continue et architectures Cloud.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-badge">Full-Stack &amp; IA</span>
+              <span class="project-year" data-fr="Projet Récent" data-en="Recent Project">Projet Récent</span>
+            </div>
+            <h3 class="project-title" data-fr="Assistant Conversationnel d'Aide au Pré-Diagnostic Médical" data-en="AI Medical Pre-Diagnosis Conversational Assistant">
+              Assistant Conversationnel d'Aide au Pré-Diagnostic Médical
+            </h3>
+            <div class="arch-flow">
+              Angular UI (Text + Voice) ➔ Spring Boot REST API ➔ Medical AI Model
+            </div>
+            <ul class="project-list">
+              <li data-fr="Interface conversationnelle interactive sous Angular intégrant la saisie textuelle et la capture vocale (microphone et transcription des échanges patient-médecin)." data-en="Interactive conversational UI built with Angular supporting text input and voice capture (microphone and patient-doctor transcription).">
+                Interface conversationnelle interactive sous Angular intégrant la saisie textuelle et la capture vocale (microphone et transcription des échanges patient-médecin).
+              </li>
+              <li data-fr="API REST backend sous Java / Spring Boot assurant la communication sécurisée (gestion des clés API) avec un modèle d'IA spécialisé dans le domaine médical." data-en="Backend REST API built with Java / Spring Boot handling secure communication (API key management) with a specialized medical AI model.">
+                API REST backend sous Java / Spring Boot assurant la communication sécurisée (gestion des clés API) avec un modèle d'IA spécialisé dans le domaine médical.
+              </li>
+              <li data-fr="Flux dynamique de questions-réponses pour affiner l'analyse des symptômes et orienter vers des conseils adaptés ou des examens médicaux approfondis." data-en="Dynamic Q&amp;A workflow to refine symptom analysis and suggest appropriate care guidance or further medical examinations.">
+                Flux dynamique de questions-réponses pour affiner l'analyse des symptômes et orienter vers des conseils adaptés ou des examens médicaux approfondis.
+              </li>
+            </ul>
+          </div>
+          <div class="project-footer">
+            <div class="tech-tags">
+              <span class="tech-tag">Java</span>
+              <span class="tech-tag">Spring Boot</span>
+              <span class="tech-tag">Angular</span>
+              <span class="tech-tag">REST API</span>
+              <span class="tech-tag">Speech-to-Text</span>
+              <span class="tech-tag">AI API</span>
+            </div>
+            <a href="https://github.com/tsasse-sylvaraux" target="_blank" rel="noopener" class="project-link" data-fr="Voir le profil GitHub ↗" data-en="View on GitHub ↗">Voir le profil GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-badge">DevOps &amp; CI/CD</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3 class="project-title" data-fr="Pipeline CI/CD Automatisé &amp; Qualité de Code (Spring PetClinic)" data-en="Automated CI/CD Pipeline &amp; Code Quality (Spring PetClinic)">
+              Pipeline CI/CD Automatisé &amp; Qualité de Code (Spring PetClinic)
+            </h3>
+            <div class="arch-flow">
+              GitHub ➔ Jenkins (GCP) ➔ SonarQube ➔ Docker Hub ➔ Compose
+            </div>
+            <ul class="project-list">
+              <li data-fr="Déploiement d'une instance Jenkins sur Google Cloud Marketplace, installation de Docker Engine, Git et SonarScanner, et sécurisation des accès via Credentials Manager." data-en="Deployed Jenkins instance on Google Cloud Marketplace, installed Docker Engine, Git, and SonarScanner, and secured secrets via Credentials Manager.">
+                Déploiement d'une instance Jenkins sur Google Cloud Marketplace, installation de Docker Engine, Git et SonarScanner, et sécurisation des accès via Credentials Manager.
+              </li>
+              <li data-fr="Rédaction d'un Jenkinsfile paramétrable avec agents Docker dynamiques : compilation, tests unitaires, analyse statique SonarQube, build et push sur Docker Hub." data-en="Authored parameterized Jenkinsfile with dynamic Docker agents: build, unit tests, SonarQube static analysis, image build, and push to Docker Hub.">
+                Rédaction d'un Jenkinsfile paramétrable avec agents Docker dynamiques : compilation, tests unitaires, analyse statique SonarQube, build et push sur Docker Hub.
+              </li>
+              <li data-fr="Orchestration multi-services de l'application microservice via docker-compose.yml." data-en="Multi-service microservice orchestration using docker-compose.yml.">
+                Orchestration multi-services de l'application microservice via docker-compose.yml.
+              </li>
+            </ul>
+          </div>
+          <div class="project-footer">
+            <div class="tech-tags">
+              <span class="tech-tag">Jenkins</span>
+              <span class="tech-tag">SonarQube</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Docker Hub</span>
+              <span class="tech-tag">GCP</span>
+              <span class="tech-tag">GitHub</span>
+            </div>
+            <a href="https://github.com/tsasse-sylvaraux" target="_blank" rel="noopener" class="project-link" data-fr="Voir le profil GitHub ↗" data-en="View on GitHub ↗">Voir le profil GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-badge">Multi-Cloud &amp; IaC</span>
+              <span class="project-year">2024 – 2025</span>
+            </div>
+            <h3 class="project-title" data-fr="Labs Infrastructure as Code &amp; Architectures Cloud (GCP / AWS)" data-en="Infrastructure as Code &amp; Cloud Architecture Labs (GCP / AWS)">
+              Labs Infrastructure as Code &amp; Architectures Cloud (GCP / AWS)
+            </h3>
+            <div class="arch-flow">
+              Terraform + Ansible ➔ GCP (MIG / LB / GKE / Cloud Run) &amp; AWS
+            </div>
+            <ul class="project-list">
+              <li data-fr="Validation de plus de 80 travaux pratiques sur Google Cloud Platform (Compute Engine, Managed Instance Groups, Load Balancing, GKE, Cloud Run, IAM)." data-en="Completed 80+ hands-on labs on Google Cloud Platform (Compute Engine, Managed Instance Groups, Load Balancing, GKE, Cloud Run, IAM).">
+                Validation de plus de 80 travaux pratiques sur Google Cloud Platform (Compute Engine, Managed Instance Groups, Load Balancing, GKE, Cloud Run, IAM).
+              </li>
+              <li data-fr="Automatisation du provisionnement et de la configuration serveur en combinant Jenkins avec Terraform et Ansible." data-en="Automated server provisioning and configuration management by combining Jenkins with Terraform and Ansible.">
+                Automatisation du provisionnement et de la configuration serveur en combinant Jenkins avec Terraform et Ansible.
+              </li>
+              <li data-fr="Prise en main d'Amazon Web Services (EC2, S3, IAM) pour le déploiement et le test de services cloud." data-en="Hands-on practice on Amazon Web Services (EC2, S3, IAM) for deploying and testing cloud workloads.">
+                Prise en main d'Amazon Web Services (EC2, S3, IAM) pour le déploiement et le test de services cloud.
+              </li>
+            </ul>
+          </div>
+          <div class="project-footer">
+            <div class="tech-tags">
+              <span class="tech-tag">Terraform</span>
+              <span class="tech-tag">Ansible</span>
+              <span class="tech-tag">Google Cloud</span>
+              <span class="tech-tag">AWS</span>
+              <span class="tech-tag">Linux / Bash</span>
+            </div>
+            <a href="https://github.com/tsasse-sylvaraux" target="_blank" rel="noopener" class="project-link" data-fr="Voir le profil GitHub ↗" data-en="View on GitHub ↗">Voir le profil GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 4: Premier projet de fin d'études -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-badge" data-fr="Projet Fondateur (DTS)" data-en="Capstone Project (DTS)">Projet Fondateur (DTS)</span>
+              <span class="project-year">2022</span>
+            </div>
+            <h3 class="project-title" data-fr="Application de Gestion de Projets Informatiques (PFE)" data-en="IT Project Management Web Application (Capstone)">
+              Application de Gestion de Projets Informatiques (PFE)
+            </h3>
+            <div class="arch-flow">
+              Cahier des Charges &amp; UML ➔ Architecture MVC ➔ Base Relationnelle SQL
+            </div>
+            <ul class="project-list">
+              <li data-fr="Analyse fonctionnelle complète, modélisation UML (cas d'utilisation, diagrammes de classes et séquence) et rédaction du cahier des charges." data-en="Full functional analysis, UML modeling (use cases, class and sequence diagrams), and technical specification writing.">
+                Analyse fonctionnelle complète, modélisation UML (cas d'utilisation, diagrammes de classes et séquence) et rédaction du cahier des charges.
+              </li>
+              <li data-fr="Développement des modules de suivi des tâches, affectation des ressources, jalons et tableaux de bord d'avancement." data-en="Developed task tracking, resource allocation, milestone management, and progress dashboard modules.">
+                Développement des modules de suivi des tâches, affectation des ressources, jalons et tableaux de bord d'avancement.
+              </li>
+              <li data-fr="Tests fonctionnels, rédaction du manuel utilisateur et soutenance officielle pour l'obtention du DTS en Génie Logiciel (Mention Bien)." data-en="Functional testing, user documentation, and formal defense for the Higher Technician Diploma in Software Engineering (Honors).">
+                Tests fonctionnels, rédaction du manuel utilisateur et soutenance officielle pour l'obtention du DTS en Génie Logiciel (Mention Bien).
+              </li>
+            </ul>
+          </div>
+          <div class="project-footer">
+            <div class="tech-tags">
+              <span class="tech-tag">Java / Web</span>
+              <span class="tech-tag">UML / Merise</span>
+              <span class="tech-tag">SQL / MySQL</span>
+              <span class="tech-tag">Architecture MVC</span>
+            </div>
+            <a href="#experience" class="project-link" data-fr="Voir le contexte du stage ↓" data-en="See internship context ↓">Voir le contexte du stage ↓</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="competences">
+      <div class="section-header">
+        <span class="section-tag" data-fr="// Stack &amp; Savoir-Faire" data-en="// Stack &amp; Capabilities">// Stack &amp; Savoir-Faire</span>
+        <h2 class="section-title" data-fr="Compétences Techniques &amp; Transverses" data-en="Technical &amp; Cross-Functional Skills">Compétences Techniques &amp; Transverses</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3 data-fr="Développement Backend" data-en="Backend Development">Développement Backend</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Java</span>
+            <span class="skill-pill">Spring Boot</span>
+            <span class="skill-pill">Spring Security (JWT / OAuth2)</span>
+            <span class="skill-pill">Spring Data JPA</span>
+            <span class="skill-pill">Hibernate</span>
+            <span class="skill-pill">Spring MVC</span>
+            <span class="skill-pill">API REST</span>
+            <span class="skill-pill">Microservices</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3 data-fr="Bases de Données &amp; Requêtage" data-en="Databases &amp; Querying">Bases de Données &amp; Requêtage</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">SQL Natif</span>
+            <span class="skill-pill">HQL</span>
+            <span class="skill-pill">MySQL</span>
+            <span class="skill-pill">PostgreSQL</span>
+            <span class="skill-pill">H2 Database</span>
+            <span class="skill-pill">MongoDB</span>
+            <span class="skill-pill">Cloud SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3 data-fr="Développement Frontend" data-en="Frontend Development">Développement Frontend</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Angular</span>
+            <span class="skill-pill">TypeScript</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">HTML5 / CSS3</span>
+            <span class="skill-pill">Bootstrap</span>
+            <span class="skill-pill">Thymeleaf</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3 data-fr="Cloud Computing (GCP &amp; AWS)" data-en="Cloud Computing (GCP &amp; AWS)">Cloud Computing (GCP &amp; AWS)</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Compute Engine / MIG</span>
+            <span class="skill-pill">Load Balancing</span>
+            <span class="skill-pill">GKE</span>
+            <span class="skill-pill">Cloud Run</span>
+            <span class="skill-pill">IAM &amp; VPC</span>
+            <span class="skill-pill">Cloud Monitoring / Logging</span>
+            <span class="skill-pill">AWS (EC2, S3, IAM)</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3 data-fr="DevOps, CI/CD &amp; Automatisation" data-en="DevOps, CI/CD &amp; Automation">DevOps, CI/CD &amp; Automatisation</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Docker &amp; Compose</span>
+            <span class="skill-pill">Jenkins (Jenkinsfile)</span>
+            <span class="skill-pill">SonarQube</span>
+            <span class="skill-pill">Terraform</span>
+            <span class="skill-pill">Ansible</span>
+            <span class="skill-pill">Git / GitHub</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3 data-fr="Support IT, Design &amp; Digital" data-en="IT Support, Design &amp; Digital">Support IT, Design &amp; Digital</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Linux (Shell / Bash) &amp; Windows</span>
+            <span class="skill-pill">Maintenance &amp; Récupération de données</span>
+            <span class="skill-pill">Adobe Photoshop</span>
+            <span class="skill-pill">Adobe Illustrator</span>
+            <span class="skill-pill">Meta Ads (Facebook Ads)</span>
+            <span class="skill-pill">WhatsApp Business &amp; Relation Client</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <div class="section-header">
+        <span class="section-tag" data-fr="// Parcours Professionnel" data-en="// Professional Background">// Parcours Professionnel</span>
+        <h2 class="section-title" data-fr="Expériences en Génie Logiciel, DevOps &amp; Services Numériques" data-en="Software Engineering, DevOps &amp; Digital Services Experience">Expériences en Génie Logiciel, DevOps &amp; Services Numériques</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role" data-fr="DevOps Junior (Projets &amp; Labs)" data-en="Junior DevOps Engineer (Projects &amp; Labs)">DevOps Junior (Projets &amp; Labs)</div>
+              <div class="timeline-org">GENIUS-TECH — Garoua, Cameroun</div>
+            </div>
+            <span class="timeline-date">2025</span>
+          </div>
+          <ul class="project-list">
+            <li data-fr="Déploiement et configuration d'applications web et microservices conteneurisés sur Google Cloud Platform (Compute Engine avec Managed Instance Groups, Load Balancer, Cloud Run, GKE) et expérimentation sur AWS (EC2, S3, IAM)." data-en="Deployed and configured containerized web apps and microservices on Google Cloud Platform (Compute Engine with Managed Instance Groups, Load Balancer, Cloud Run, GKE) and experimented on AWS (EC2, S3, IAM).">
+              Déploiement et configuration d'applications web et microservices conteneurisés sur Google Cloud Platform (Compute Engine avec Managed Instance Groups, Load Balancer, Cloud Run, GKE) et expérimentation sur AWS (EC2, S3, IAM).
+            </li>
+            <li data-fr="Automatisation de pipelines CI/CD avec Jenkins, SonarQube et Docker, intégrant le provisionnement d'infrastructure via Terraform et la gestion de configuration via Ansible." data-en="Automated CI/CD pipelines with Jenkins, SonarQube, and Docker, integrating infrastructure provisioning via Terraform and configuration management via Ansible.">
+              Automatisation de pipelines CI/CD avec Jenkins, SonarQube et Docker, intégrant le provisionnement d'infrastructure via Terraform et la gestion de configuration via Ansible.
+            </li>
+            <li data-fr="Gestion des droits d'accès (IAM, comptes de service), règles de pare-feu réseau (VPC) et suivi des performances via Cloud Logging et Cloud Monitoring." data-en="Managed access control (IAM, service accounts), network firewall rules (VPC), and performance monitoring via Cloud Logging and Cloud Monitoring.">
+              Gestion des droits d'accès (IAM, comptes de service), règles de pare-feu réseau (VPC) et suivi des performances via Cloud Logging et Cloud Monitoring.
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role" data-fr="Développeur Full-Stack Java / Angular" data-en="Full-Stack Java / Angular Developer">Développeur Full-Stack Java / Angular</div>
+              <div class="timeline-org">TECH-LABS — Garoua, Cameroun</div>
+            </div>
+            <span class="timeline-date">02/2025</span>
+          </div>
+          <ul class="project-list">
+            <li data-fr="Conception et développement d'API RESTful avec Java, Spring Boot et Spring Data JPA, combinant mapping ORM, requêtes HQL et SQL natif." data-en="Designed and developed RESTful APIs using Java, Spring Boot, and Spring Data JPA, combining ORM mapping, HQL, and native SQL queries.">
+              Conception et développement d'API RESTful avec Java, Spring Boot et Spring Data JPA, combinant mapping ORM, requêtes HQL et SQL natif.
+            </li>
+            <li data-fr="Sécurisation applicative avec Spring Security (authentification JWT, OAuth2 et gestion fine des rôles utilisateurs)." data-en="Implemented application security with Spring Security (JWT authentication, OAuth2, and fine-grained user role management).">
+              Sécurisation applicative avec Spring Security (authentification JWT, OAuth2 et gestion fine des rôles utilisateurs).
+            </li>
+            <li data-fr="Développement d'interfaces web dynamiques sous Angular et TypeScript, conteneurisation Docker et automatisation des builds sous Jenkins." data-en="Built dynamic web frontends with Angular and TypeScript, containerized apps with Docker, and automated builds via Jenkins.">
+              Développement d'interfaces web dynamiques sous Angular et TypeScript, conteneurisation Docker et automatisation des builds sous Jenkins.
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role" data-fr="Développeur Backend Java" data-en="Java Backend Developer">Développeur Backend Java</div>
+              <div class="timeline-org">TECH-LABS — Garoua, Cameroun</div>
+            </div>
+            <span class="timeline-date">2023 – 2024</span>
+          </div>
+          <ul class="project-list">
+            <li data-fr="Développement des couches métier, services et accès aux données d'applications web sous Spring Boot, Spring MVC et Hibernate." data-en="Developed business logic, service layers, and data access components for web applications using Spring Boot, Spring MVC, and Hibernate.">
+              Développement des couches métier, services et accès aux données d'applications web sous Spring Boot, Spring MVC et Hibernate.
+            </li>
+            <li data-fr="Création d'interfaces serveur avec Thymeleaf, gestion centralisée des exceptions et validation des données entrantes." data-en="Built server-side views with Thymeleaf, centralized exception handling, and input validation.">
+              Création d'interfaces serveur avec Thymeleaf, gestion centralisée des exceptions et validation des données entrantes.
+            </li>
+            <li data-fr="Optimisation de requêtes SQL, maintenance corrective et rédaction de la documentation technique." data-en="Optimized SQL queries, performed bug fixes, and authored technical documentation.">
+              Optimisation de requêtes SQL, maintenance corrective et rédaction de la documentation technique.
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role" data-fr="Stagiaire Développeur (Projet de fin d'études DTS)" data-en="Software Developer Intern (Capstone Project)">Stagiaire Développeur (Projet de fin d'études DTS)</div>
+              <div class="timeline-org">TECH-LABS — Garoua, Cameroun</div>
+            </div>
+            <span class="timeline-date">2022</span>
+          </div>
+          <ul class="project-list">
+            <li data-fr="Analyse des besoins, rédaction du cahier des charges, conception et développement d'une application de gestion de projets informatiques en vue de l'obtention du DTS." data-en="Requirements analysis, specification drafting, design, and development of an IT project management application for the Higher Technician Diploma.">
+              Analyse des besoins, rédaction du cahier des charges, conception et développement d'une application de gestion de projets informatiques en vue de l'obtention du DTS.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Complementary Experience: IT Services, Design & Digital Commerce -->
+        <div class="timeline-item secondary-track">
+          <div class="timeline-header">
+            <div>
+              <div class="timeline-role" data-fr="Prestations Informatiques, Design Graphique &amp; Commerce Digital Indépendant" data-en="IT Support Services, Graphic Design &amp; Independent Digital Commerce">Prestations Informatiques, Design Graphique &amp; Commerce Digital Indépendant</div>
+              <div class="timeline-org" data-fr="Activité Indépendante — Cameroun" data-en="Independent Activity — Cameroon">Activité Indépendante — Cameroun</div>
+            </div>
+            <span class="timeline-date" data-fr="Parcours Complémentaire" data-en="Complementary Track">Parcours Complémentaire</span>
+          </div>
+          <ul class="project-list">
+            <li data-fr="Support &amp; Maintenance Informatique : installation et configuration de systèmes d'exploitation (Windows / Linux), diagnostic et dépannage logiciel, récupération de données et assistance utilisateurs." data-en="IT Support &amp; Maintenance: operating system installation and configuration (Windows / Linux), software troubleshooting, data recovery, and end-user technical assistance.">
+              <strong>Support &amp; Maintenance Informatique :</strong> installation et configuration de systèmes d'exploitation (Windows / Linux), diagnostic et dépannage logiciel, récupération de données et assistance utilisateurs.
+            </li>
+            <li data-fr="Création Graphique : conception de supports visuels, identités graphiques, flyers et bannières promotionnelles sous Adobe Photoshop et Adobe Illustrator." data-en="Graphic Design: creation of visual assets, brand identities, flyers, and promotional banners using Adobe Photoshop and Adobe Illustrator.">
+              <strong>Création Graphique :</strong> conception de supports visuels, identités graphiques, flyers et bannières promotionnelles sous Adobe Photoshop et Adobe Illustrator.
+            </li>
+            <li data-fr="Commerce Indépendant &amp; Marketing Digital : gestion de vente en ligne, lancement et suivi de campagnes publicitaires Meta (Facebook Ads), animation commerciale et relation client via WhatsApp Business." data-en="Independent Commerce &amp; Digital Marketing: e-commerce operations, creation and optimization of Meta (Facebook Ads) campaigns, sales funnel management, and customer engagement via WhatsApp Business.">
+              <strong>Commerce Indépendant &amp; Marketing Digital :</strong> gestion de vente en ligne, lancement et suivi de campagnes publicitaires Meta (Facebook Ads), animation commerciale et relation client via WhatsApp Business.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications & Diplomas Section -->
+    <section id="certifications">
+      <div class="section-header">
+        <span class="section-tag" data-fr="// Justificatifs Vérifiables" data-en="// Verified Credentials">// Justificatifs Vérifiables</span>
+        <h2 class="section-title" data-fr="Formation, Certifications &amp; Langues" data-en="Education, Certifications &amp; Languages">Formation, Certifications &amp; Langues</h2>
+        <p class="section-desc" data-fr="Cliquez sur un document pour afficher l'attestation officielle en plein écran." data-en="Click on any credential to view the official certificate in full screen.">
+          Cliquez sur un document pour afficher l'attestation officielle en plein écran.
+        </p>
+      </div>
+
+      <div class="certs-grid">
+        <!-- Cert 1: Google Cloud -->
+        <div class="cert-card">
+          <img src="assets/GCA.jpg" alt="Google Cloud Certified Associate Cloud Engineer" class="cert-thumb" onclick="openModal(this.src, 'Google Cloud Certified — Associate Cloud Engineer')" />
+          <div class="cert-body">
+            <div>
+              <div class="cert-issuer">Google Cloud</div>
+              <h3 class="cert-title">Associate Cloud Engineer</h3>
+              <div class="cert-meta">
+                Valide : Fév. 2025 – Fév. 2028<br />
+                ID : dc0d090c299641efb8c1758a44813d4c
+              </div>
+            </div>
+            <button class="cert-view-btn" onclick="openModal('assets/GCA.jpg', 'Google Cloud Certified — Associate Cloud Engineer')" data-fr="Voir le certificat" data-en="View Certificate">Voir le certificat</button>
+          </div>
+        </div>
+
+        <!-- Cert 2: DTS -->
+        <div class="cert-card">
+          <img src="assets/DTS.jpg" alt="Attestation DTS Génie Logiciel IAI Cameroun" class="cert-thumb" onclick="openModal(this.src, 'DTS en Informatique — Option Génie Logiciel (Mention Bien)')" />
+          <div class="cert-body">
+            <div>
+              <div class="cert-issuer">IAI-Cameroun (Centre d'Excellence Paul BIYA)</div>
+              <h3 class="cert-title" data-fr="Diplôme de Technicien Supérieur (DTS) — Génie Logiciel" data-en="Higher Technician Diploma (DTS) — Software Engineering">Diplôme de Technicien Supérieur (DTS) — Génie Logiciel</h3>
+              <div class="cert-meta">
+                Mention BIEN • Promotion 2020 – 2022<br />
+                Baccalauréat Série C (Lycée Classique de Garoua)
+              </div>
+            </div>
+            <button class="cert-view-btn" onclick="openModal('assets/DTS.jpg', 'DTS en Informatique — Option Génie Logiciel (Mention Bien)')" data-fr="Voir l'attestation" data-en="View Diploma">Voir l'attestation</button>
+          </div>
+        </div>
+
+        <!-- Cert 3: TCF -->
+        <div class="cert-card">
+          <img src="assets/TCF.jpg" alt="Attestation TCF Niveau C1" class="cert-thumb" onclick="openModal(this.src, 'Attestation TCF — Niveau C1 (France Éducation International)')" />
+          <div class="cert-body">
+            <div>
+              <div class="cert-issuer">France Éducation International</div>
+              <h3 class="cert-title" data-fr="Test de Connaissance du Français (TCF) — Niveau C1" data-en="French Proficiency Test (TCF) — C1 Level">Test de Connaissance du Français (TCF) — Niveau C1</h3>
+              <div class="cert-meta">
+                Compréhension orale : 505 (C1) • Écrite : 525 (C1)<br />
+                Expression orale : 17/20 (C1) • Écrite : 13/20 (B2)
+              </div>
+            </div>
+            <button class="cert-view-btn" onclick="openModal('assets/TCF.jpg', 'Attestation TCF — Niveau C1 (France Éducation International)')" data-fr="Voir l'attestation" data-en="View Certificate">Voir l'attestation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="contact-card">
+        <div class="contact-info">
+          <h2 data-fr="Discutons d'un projet ou d'une opportunité" data-en="Let's Discuss a Project or Opportunity">Discutons d'un projet ou d'une opportunité</h2>
+          <p data-fr="Disponible pour un poste de Développeur Java / Full-Stack ou Ingénieur Cloud / DevOps Junior (sur site, mobilité internationale ou télétravail), ainsi que pour des missions techniques." data-en="Available for a Java / Full-Stack Developer or Junior Cloud / DevOps Engineer role (on-site, international relocation, or remote), as well as technical projects.">
+            Disponible pour un poste de Développeur Java / Full-Stack ou Ingénieur Cloud / DevOps Junior (sur site, mobilité internationale ou télétravail), ainsi que pour des missions techniques.
+          </p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:sylvatsasse2021@gmail.com" class="btn btn-primary">sylvatsasse2021@gmail.com</a>
+          <a href="tel:+237694863553" class="btn btn-secondary">+237 694 863 553</a>
+          <a href="https://github.com/tsasse-sylvaraux" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+          <a href="https://www.linkedin.com/in/sylvaraux-tsasse-715184283" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 TSASSE SYLVARAUX — Portfolio Technique • <a href="https://github.com/tsasse-sylvaraux" target="_blank" rel="noopener" style="color: var(--primary);">github.com/tsasse-sylvaraux</a></p>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="certModal" class="modal" onclick="if(event.target === this) closeModal()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <strong id="modalTitle" style="font-size: 0.95rem;">Document</strong>
+        <button class="modal-close" onclick="closeModal()" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" src="" alt="Justificatif" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Modal viewer
+    function openModal(src, title) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('certModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('certModal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Bilingual toggle FR / EN
+    let currentLang = 'fr';
+    const langBtn = document.getElementById('langToggle');
+    langBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'fr' ? 'en' : 'fr';
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-fr][data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + currentLang);
+      });
+    });
+  </script>
+</body>
+</html>
